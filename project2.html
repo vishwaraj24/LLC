@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <style>
+        /* General body styling for soft background and layout */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Container for centering and max width */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header section styling */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #e3f2fd;
+            border-radius: 8px;
+        }
+
+        header h1 {
+            color: #1976d2;
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.2em;
+            margin: 10px 0 0 0;
+        }
+
+        /* Section styling for cards */
+        section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            color: #1976d2;
+            margin-top: 0;
+            border-bottom: 2px solid #1976d2;
+            padding-bottom: 10px;
+        }
+
+        /* Currency conversion section styling */
+        .conversion {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .conversion input[type="number"] {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .conversion select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .conversion button {
+            padding: 10px 20px;
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .conversion button:hover {
+            background-color: #1565c0;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e8;
+            border: 1px solid #4caf50;
+            border-radius: 5px;
+            font-size: 1.2em;
+            color: #2e7d32;
+        }
+
+        /* Supported currencies section styling */
+        .currencies ul {
+            list-style-type: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .currencies li {
+            background-color: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* History and favourites section styling */
+        .history ul, .favourites ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .history li, .favourites li {
+            background-color: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Exchange rate update section styling */
+        .update label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .update input[type="file"] {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .conversion {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .currencies ul {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>Currency Converter</h1>
+            <p>Convert currencies quickly and easily</p>
+        </header>
+
+        <!-- Currency Conversion Section -->
+        <section class="conversion">
+            <h2>Currency Conversion</h2>
+            <input type="number" placeholder="Enter amount" value="100">
+            <select id="from-currency">
+                <option value="USD">USD - US Dollar</option>
+                <option value="INR">INR - Indian Rupee</option>
+                <option value="EUR">EUR - Euro</option>
+                <option value="GBP">GBP - British Pound</option>
+                <option value="JPY">JPY - Japanese Yen</option>
+                <option value="AUD">AUD - Australian Dollar</option>
+                <option value="CAD">CAD - Canadian Dollar</option>
+                <option value="CHF">CHF - Swiss Franc</option>
+                <option value="CNY">CNY - Chinese Yuan</option>
+                <option value="SGD">SGD - Singapore Dollar</option>
+            </select>
+            <select id="to-currency">
+                <option value="INR">INR - Indian Rupee</option>
+                <option value="USD">USD - US Dollar</option>
+                <option value="EUR">EUR - Euro</option>
+                <option value="GBP">GBP - British Pound</option>
+                <option value="JPY">JPY - Japanese Yen</option>
+                <option value="AUD">AUD - Australian Dollar</option>
+                <option value="CAD">CAD - Canadian Dollar</option>
+                <option value="CHF">CHF - Swiss Franc</option>
+                <option value="CNY">CNY - Chinese Yuan</option>
+                <option value="SGD">SGD - Singapore Dollar</option>
+            </select>
+            <button>Convert</button>
+            <div class="result">
+                Converted Amount: 8300 INR
+            </div>
+        </section>
+
+        <!-- Supported Currency Section -->
+        <section class="currencies">
+            <h2>Supported Currencies</h2>
+            <ul>
+                <li>USD - US Dollar</li>
+                <li>INR - Indian Rupee</li>
+                <li>EUR - Euro</li>
+                <li>GBP - British Pound</li>
+                <li>JPY - Japanese Yen</li>
+                <li>AUD - Australian Dollar</li>
+                <li>CAD - Canadian Dollar</li>
+                <li>CHF - Swiss Franc</li>
+                <li>CNY - Chinese Yuan</li>
+                <li>SGD - Singapore Dollar</li>
+            </ul>
+        </section>
+
+        <!-- Conversion History Section -->
+        <section class="history">
+            <h2>Conversion History</h2>
+            <ul>
+                <li>100 USD → 8300 INR</li>
+                <li>50 EUR → 4400 INR</li>
+                <li>200 GBP → 24000 INR</li>
+                <li>1000 JPY → 550 INR</li>
+                <li>75 AUD → 5000 INR</li>
+            </ul>
+        </section>
+
+        <!-- Favourite Currency Pairs Section -->
+        <section class="favourites">
+            <h2>Favourite Currency Pairs</h2>
+            <ul>
+                <li>USD → INR</li>
+                <li>EUR → INR</li>
+                <li>GBP → INR</li>
+                <li>JPY → INR</li>
+                <li>AUD → INR</li>
+            </ul>
+        </section>
+
+        <!-- Exchange Rate Update Section -->
+        <section class="update">
+            <h2>Exchange Rate Update</h2>
+            <label for="rate-file">Upload updated exchange rate file</label>
+            <input type="file" id="rate-file" accept=".csv,.txt">
+        </section>
+    </div>
+</body>
+</html>

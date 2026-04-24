@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart To-Do List Pro</title>
+    <style>
+        /* General body styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        /* Container for the entire page */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header section styling */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #4CAF50;
+            margin: 0;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        /* Task input section styling */
+        .input-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .input-section input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .input-section button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .input-section button:hover {
+            background-color: #45a049;
+        }
+
+        /* Task display section styling */
+        .task-display {
+            margin-bottom: 30px;
+        }
+
+        .task-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .task-card.pending {
+            border-left: 5px solid #ff9800;
+        }
+
+        .task-card.completed {
+            border-left: 5px solid #4CAF50;
+        }
+
+        .task-info h3 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+
+        .task-info p {
+            margin: 0;
+            color: #666;
+        }
+
+        .task-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .task-buttons button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .mark-completed {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .mark-completed:hover {
+            background-color: #1976D2;
+        }
+
+        .delete-task {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .delete-task:hover {
+            background-color: #d32f2f;
+        }
+
+        /* Task summary section styling */
+        .summary {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .summary p {
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+
+        /* Responsive design */
+        @media (max-width: 600px) {
+            .input-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .task-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .task-buttons {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>Smart To-Do List Pro</h1>
+            <p>Organize your tasks efficiently</p>
+        </header>
+
+        <!-- Task Input Section -->
+        <section class="input-section">
+            <input type="text" id="task-name" placeholder="Task name" required>
+            <input type="date" id="due-date" required>
+            <button id="add-task-btn">Add Task</button>
+        </section>
+
+        <!-- Task Display Section -->
+        <section class="task-display" id="task-display">
+            <!-- Sample pending task -->
+            <div class="task-card pending">
+                <div class="task-info">
+                    <h3>Complete project proposal</h3>
+                    <p>Due: 2023-12-15</p>
+                    <p>Status: Pending</p>
+                </div>
+                <div class="task-buttons">
+                    <button class="mark-completed">Mark Completed</button>
+                    <button class="delete-task">Delete Task</button>
+                </div>
+            </div>
+
+            <!-- Sample completed task -->
+            <div class="task-card completed">
+                <div class="task-info">
+                    <h3>Review team feedback</h3>
+                    <p>Due: 2023-12-10</p>
+                    <p>Status: Completed</p>
+                </div>
+                <div class="task-buttons">
+                    <button class="mark-completed">Mark Completed</button>
+                    <button class="delete-task">Delete Task</button>
+                </div>
+            </div>
+
+            <!-- Another sample pending task -->
+            <div class="task-card pending">
+                <div class="task-info">
+                    <h3>Prepare presentation slides</h3>
+                    <p>Due: 2023-12-20</p>
+                    <p>Status: Pending</p>
+                </div>
+                <div class="task-buttons">
+                    <button class="mark-completed">Mark Completed</button>
+                    <button class="delete-task">Delete Task</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Task Summary Section -->
+        <section class="summary" id="summary">
+            <p>Total tasks: 3</p>
+            <p>Pending tasks: 2</p>
+            <p>Completed tasks: 1</p>
+        </section>
+    </div>
+    <script>
+        // Get elements
+        const taskNameInput = document.getElementById('task-name');
+        const dueDateInput = document.getElementById('due-date');
+        const addTaskBtn = document.getElementById('add-task-btn');
+        const taskDisplay = document.getElementById('task-display');
+        const summary = document.getElementById('summary');
+
+        // Function to update summary
+        function updateSummary() {
+            const totalTasks = taskDisplay.children.length;
+            const pendingTasks = taskDisplay.querySelectorAll('.pending').length;
+            const completedTasks = taskDisplay.querySelectorAll('.completed').length;
+            summary.innerHTML = `
+                <p>Total tasks: ${totalTasks}</p>
+                <p>Pending tasks: ${pendingTasks}</p>
+                <p>Completed tasks: ${completedTasks}</p>
+            `;
+        }
+
+        // Add task event listener
+        addTaskBtn.addEventListener('click', () => {
+            const taskName = taskNameInput.value.trim();
+            const dueDate = dueDateInput.value;
+            if (taskName && dueDate) {
+                // Create task card
+                const taskCard = document.createElement('div');
+                taskCard.className = 'task-card pending';
+                taskCard.innerHTML = `
+                    <div class="task-info">
+                        <h3>${taskName}</h3>
+                        <p>Due: ${dueDate}</p>
+                        <p>Status: Pending</p>
+                    </div>
+                    <div class="task-buttons">
+                        <button class="mark-completed">Mark Completed</button>
+                        <button class="delete-task">Delete Task</button>
+                    </div>
+                `;
+                taskDisplay.appendChild(taskCard);
+                // Clear inputs
+                taskNameInput.value = '';
+                dueDateInput.value = '';
+                // Update summary
+                updateSummary();
+            }
+        });
+
+        // Event delegation for task buttons
+        taskDisplay.addEventListener('click', (e) => {
+            if (e.target.classList.contains('mark-completed')) {
+                const taskCard = e.target.closest('.task-card');
+                taskCard.classList.remove('pending');
+                taskCard.classList.add('completed');
+                taskCard.querySelector('.task-info p:last-child').textContent = 'Status: Completed';
+                updateSummary();
+            } else if (e.target.classList.contains('delete-task')) {
+                const taskCard = e.target.closest('.task-card');
+                taskCard.remove();
+                updateSummary();
+            }
+        });
+
+        // Initial summary update
+        updateSummary();
+    </script>
+</body>
+</html>
